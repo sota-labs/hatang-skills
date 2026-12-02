@@ -1,14 +1,33 @@
 {
   "name": "hatang",
+  "displayName": "Ha Tang",
   "version": "0.1.0",
   "description": "Build with Ha Tang (hatang.dev): email, support chat, VietQR payments, e-invoices, CRM, orders and marketing. Skills per module, a rule, and the hosted Ha Tang MCP server (sign in with your Ha Tang account).",
-  "author": { "name": "Sota Labs", "email": "hello@hatang.dev" },
+  "author": {
+    "name": "Sota Labs",
+    "email": "hello@hatang.dev"
+  },
   "homepage": "https://hatang.dev/docs/guides/integrations/cursor",
   "repository": "https://github.com/sota-labs/hatang-skills",
   "license": "MIT",
-  "keywords": ["hatang", "email", "vietqr", "payments", "einvoice", "live chat", "crm", "zalo", "vietnam", "mcp"],
+  "keywords": [
+    "hatang",
+    "email",
+    "vietqr",
+    "payments",
+    "einvoice",
+    "live chat",
+    "crm",
+    "zalo",
+    "vietnam",
+    "mcp"
+  ],
   "logo": "logo.png",
   "rules": "./rules/",
   "skills": "./skills/",
-  "mcpServers": { "hatang": { "url": "https://api.hatang.dev/mcp" } }
+  "mcpServers": {
+    "hatang": {
+      "url": "https://api.hatang.dev/mcp"
+    }
+  }
 }

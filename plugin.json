@@ -1,11 +1,27 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hatang",
+  "displayName": "Ha Tang",
   "version": "0.1.0",
   "description": "Build with Ha Tang (hatang.dev): email, support chat, VietQR payments, e-invoices, CRM, orders and marketing. Skills per module plus the hosted Ha Tang MCP server.",
-  "author": { "name": "Sota Labs", "email": "hello@hatang.dev", "url": "https://hatang.dev" },
+  "author": {
+    "name": "Sota Labs",
+    "email": "hello@hatang.dev",
+    "url": "https://hatang.dev"
+  },
   "homepage": "https://hatang.dev/docs/guides/integrations",
   "repository": "https://github.com/sota-labs/hatang-skills",
   "license": "MIT",
-  "keywords": ["hatang", "email", "vietqr", "payments", "einvoice", "live chat", "crm", "zalo", "vietnam", "mcp"]
+  "keywords": [
+    "hatang",
+    "email",
+    "vietqr",
+    "payments",
+    "einvoice",
+    "live chat",
+    "crm",
+    "zalo",
+    "vietnam",
+    "mcp"
+  ]
 }

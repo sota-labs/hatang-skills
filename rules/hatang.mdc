@@ -1,0 +1,19 @@
+---
+description: Ha Tang (hatang.dev) email, support chat, payments, e-invoices, CRM and orders: how to use the API and SDKs
+globs:
+alwaysApply: false
+---
+
+# Ha Tang (hatang.dev)
+
+This project uses [Ha Tang](https://hatang.dev) (Hạ Tầng) for email, customer support chat and/or VietQR payments.
+
+- Read the docs before writing Ha Tang code; don't guess endpoints or fields. Index: https://hatang.dev/docs/llms.txt. Every docs page has a Markdown copy at its URL plus `.md`. The REST API is described by https://hatang.dev/docs/openapi.json (base URL `https://api.hatang.dev`).
+- If the `hatang` MCP server is available (hosted at `https://api.hatang.dev/mcp`, or `npx -y @hatang/mcp`), use its `search_docs` and `read_doc` tools. Its API tools act on the user's real business: ask before anything that sends to customers or cannot be undone.
+- Use the official SDKs: `@hatang/sdk` (Node.js, server), `hatang` (Python, server), the `hatang` crate (Rust, server), `@hatang/chat-react` (React/Next.js widget), `@hatang/chat-react-native`, `hatang_chat` (Flutter), `HatangChat` (iOS, Swift Package), `dev.hatang:chat` (Android), or the `https://chat.hatang.dev/widget.js` script tag on plain websites.
+- The API key (`ht_...`) is a server-side secret: read it from `HATANG_API_KEY`, never put it in client code, mobile apps or commits. Chat SDKs use the public site id (`site_...`) instead.
+- SDK calls return `{ data, error }` and do not throw for API errors: check `error` (branch on `error.name`).
+- Send an `Idempotency-Key` on `POST /emails` and `POST /payments` (`idempotencyKey` option in the Node SDK; `payments.createOrder` uses the order id).
+- Email: `from` must be on a domain verified in Ha Tang.
+- Payments: build against the development environment (`HATANG_ENVIRONMENT=development` or the `Hatang-Environment` header), where `payments.simulateTransfer` settles a payment. Before fulfilling an order, confirm on the server with `payments.verify(id, { amount, order_id })`; never trust the browser redirect.
+- Webhooks: verify the signature on the raw request body with `constructWebhookEvent(rawBody, headers, secret)` (Python and Rust: `construct_webhook_event`). IPN calls for payments: `constructIpnEvent(rawBody, headers, secretKey)` (Python and Rust: `construct_ipn_event`). Don't parse the body as JSON before verifying.

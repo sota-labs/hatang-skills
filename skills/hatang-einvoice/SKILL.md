@@ -41,6 +41,7 @@ await hatang.einvoices.publish(invoice.id); // sends it to the tax office for it
 - `failed` invoices: read `einvoices.history(id)`, fix, `einvoices.retry(id)`. `sendEmail(id)` re-sends the PDF.
 - In development, connect the provider's demo account: sandbox invoices never reach the tax office.
 - Key scope: `payments:write`.
+- Create invoices with an `Idempotency-Key` from your order or payment id (`einvoices.create(body, { idempotencyKey })`), so a retry never issues two invoices.
 
 ## With the MCP server
 

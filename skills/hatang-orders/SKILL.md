@@ -34,6 +34,7 @@ await hatang.chat.orders.update("DH000124", { status: "cancelled", cancel_reason
 - Shipments: `orders.quoteShipment(id)` then `orders.createShipment(id, …)` with a connected carrier (GHN, GHTK). `shipments.cancel/refresh`.
 - Coupons: `chat.coupons.create/check`.
 - Follow order changes by webhook (`chat.order.created`, `chat.order.paid`, `chat.order.updated`, `chat.order.shipment_updated`) rather than polling.
+- Create orders with an `Idempotency-Key` built from your own order id (`chat.orders.create(body, { idempotencyKey })`), so a retried checkout makes one order.
 
 ## With the MCP server
 

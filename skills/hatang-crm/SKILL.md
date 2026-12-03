@@ -36,6 +36,7 @@ const { data } = await hatang.chat.customers.list({
 - A purchase made outside Ha Tang (shop counter, another system): `customers.recordPurchase(id, { value, ref })`, which also feeds ad conversions.
 - Respect consent before messaging (`consent:zbs`, `consent:email`). Saved segments (`customers.segments.create`) drive campaigns.
 - Bulk: `customers.import` for a list, `customers.bulk` for labels/stages on many.
+- `POST /chat/customers` takes an `Idempotency-Key` (`chat.customers.create(body, { idempotencyKey })`) for retried signups.
 
 ## With the MCP server
 

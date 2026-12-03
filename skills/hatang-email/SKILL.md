@@ -24,7 +24,9 @@ Python: `pip install hatang`, `Hatang().emails.send({...})`. Send only from serv
 ## Rules
 
 - `from` must be on a domain verified under **Email → Domains**. Add it with `domains.create`, publish the DKIM, SPF and return-path records it returns, then `domains.verify`. Guide: https://hatang.dev/docs/guides/email/domains.md
-- Always pass an idempotency key for sends that can be retried.
+- Always pass an idempotency key for sends that can be retried (`emails.send`, `batch.send`).
+- Test with `delivered@`, `bounced@`, `complained@` and `suppressed@test.hatang.dev` (a `+label` is allowed): nothing is sent, the events and webhooks are real. While no domain is verified, send from `onboarding@test.hatang.dev` (test addresses only). Never test with real people's addresses. Guide: https://hatang.dev/docs/guides/email/test-addresses.md
+- Webhooks on a laptop: `npx @hatang/cli webhooks listen --forward-to http://localhost:3000/webhooks/hatang`.
 - Templates: create a draft, `templates.publish`, then send with `template: { id, variables }`. Guide: https://hatang.dev/docs/guides/email/templates.md
 - Broadcasts go to a segment (`segment_id`); include `{{{UNSUBSCRIBE_URL}}}` and test on a small segment first. `broadcasts.send(id, { scheduledAt })` schedules. Guide: https://hatang.dev/docs/guides/email/broadcasts.md
 - Delivery events (`email.delivered`, `email.bounced`, `email.complained`) come by webhook: verify with `constructWebhookEvent(rawBody, headers, secret)` on the raw body. Guide: https://hatang.dev/docs/guides/getting-started/webhooks.md

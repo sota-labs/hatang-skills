@@ -1,7 +1,7 @@
 {
   "name": "hatang",
   "displayName": "Ha Tang",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build with Ha Tang (hatang.dev): email, support chat, VietQR payments, e-invoices, CRM, orders and marketing. Skills per module, a rule, and the hosted Ha Tang MCP server (sign in with your Ha Tang account).",
   "author": {
     "name": "Sota Labs",
